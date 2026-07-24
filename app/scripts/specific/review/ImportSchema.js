@@ -1,10 +1,17 @@
 import Alerts from '../../utils/Alerts'
 import FileUtils from '../../utils/FileUtils'
-import general from './criteriaTemplate/general.json'
-import engineering from './criteriaTemplate/engineering.json'
-import caise from './criteriaTemplate/caise.json'
-import basic from './criteriaTemplate/basic.json'
-import actionResearch from './criteriaTemplate/actionResearch.json'
+import TaskRegistry from '../../tasks/TaskRegistry'
+import general from '../../tasks/peer-review/templates/general.json'
+import engineering from '../../tasks/peer-review/templates/engineering.json'
+import caise from '../../tasks/peer-review/templates/caise.json'
+import basic from '../../tasks/peer-review/templates/basic.json'
+import actionResearch from '../../tasks/peer-review/templates/actionResearch.json'
+
+// Maps the "id" declared in the active task's schema.json standardTemplates
+// entries to the statically bundled JSON content. Webpack requires static
+// imports, so bundled template files must be imported above; the id -> name
+// mapping shown to the user, however, is fully driven by schema.json.
+const TEMPLATE_FILES_BY_ID = { general, engineering, caise, basic, actionResearch }
 
 class ImportSchema {
   static createConfigurationAnnotationsFromReview ({review, callback}) {
@@ -64,43 +71,33 @@ class ImportSchema {
    * @param callback
    */
   static askUserForStandardConfigurationSchema (callback) {
-    const ReviewModels = require('./criteriaTemplate/ReviewModels')
-    let reviewSchemas = ReviewModels.reviews
+    // Standard templates are declared in the active task's schema.json,
+    // so retargeting the extension to a new task only requires editing
+    // that file, not this one.
+    let standardTemplates = TaskRegistry.getActiveTask().schema.standardTemplates || []
     let showForm = () => {
       // Create form
       let html = ''
       let selectFrom = document.createElement('select')
       selectFrom.id = 'selectedReview'
-      Object.keys(reviewSchemas).forEach(review => {
-        let reviewItem = reviewSchemas[review]
+      standardTemplates.forEach(template => {
         let option = document.createElement('option')
-        option.text = reviewItem.name
-        option.value = reviewItem.name
+        option.text = template.name
+        option.value = template.id
         selectFrom.add(option)
       })
       html += 'Selected model:' + selectFrom.outerHTML + '<br>'
-      let reviewFile
+      let templateId
       Alerts.multipleInputAlert({
         title: 'Please, select one of the review models',
         html: html,
         // position: Alerts.position.bottom, // TODO Must be check if it is better to show in bottom or not
         preConfirm: () => {
-          reviewFile = document.querySelector('#selectedReview').value
+          templateId = document.querySelector('#selectedReview').value
         },
         showCancelButton: true,
         callback: (err) => {
-          let jsonObject
-          if (reviewFile === 'General standard') {
-            jsonObject = general
-          } else if (reviewFile === 'Engineering research') {
-            jsonObject = engineering
-          } else if (reviewFile === 'Basic example') {
-            jsonObject = basic
-          } else if (reviewFile === 'Action research') {
-            jsonObject = actionResearch
-          } else if (reviewFile === 'CAiSE Standard') {
-            jsonObject = caise
-          }
+          let jsonObject = TEMPLATE_FILES_BY_ID[templateId]
           if (err) {
             callback(new Error('Unable to read json file: ' + err.message))
           } else {

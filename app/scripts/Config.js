@@ -1,16 +1,14 @@
+import TaskRegistry from './tasks/TaskRegistry'
+
+const activeTaskSchema = TaskRegistry.getActiveTask().schema
+
 const Config = {
   review: {
     groupName: 'AnnotatorGPT',
-    namespace: 'review',
-    urlParamName: 'rag',
+    namespace: activeTaskSchema.namespace,
+    urlParamName: activeTaskSchema.urlParamName,
     defaultLLM: 'generic',
-    tags: { // Defined tags for the domain
-      grouped: { // Grouped annotations
-        group: 'criteria',
-        subgroup: 'level',
-        relation: 'isCriteriaOf'
-      }
-    }
+    tags: activeTaskSchema.tags // Defined tags for the domain
   },
   prompts: {
     annotatePrompt: 'Research Paper Context: [The research paper is provided above]\n' +

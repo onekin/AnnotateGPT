@@ -1,0 +1,65 @@
+{
+  "taskId": "peer-review",
+  "displayName": "Academic Peer Review",
+  "namespace": "review",
+  "urlParamName": "rag",
+  "tags": {
+    "grouped": {
+      "group": "criteria",
+      "subgroup": "level",
+      "relation": "isCriteriaOf"
+    }
+  },
+  "elementLabel": "criterion",
+  "elementLabelPlural": "criteria",
+  "defaultLevels": [
+    {
+      "name": "Strength",
+      "description": ""
+    },
+    {
+      "name": "Minor weakness",
+      "description": ""
+    },
+    {
+      "name": "Major weakness",
+      "description": ""
+    }
+  ],
+  "defaultElements": [
+    {
+      "name": "Typos",
+      "group": "Presentation",
+      "description": "Typos in the dissemination",
+      "levels": [],
+      "custom": true
+    }
+  ],
+  "standardTemplates": [
+    {
+      "id": "basic",
+      "name": "Basic example",
+      "file": "templates/basic.json"
+    },
+    {
+      "id": "general",
+      "name": "General standard",
+      "file": "templates/general.json"
+    },
+    {
+      "id": "engineering",
+      "name": "Engineering research",
+      "file": "templates/engineering.json"
+    },
+    {
+      "id": "actionResearch",
+      "name": "Action research",
+      "file": "templates/actionResearch.json"
+    },
+    {
+      "id": "caise",
+      "name": "CAiSE Standard",
+      "file": "templates/caise.json"
+    }
+  ]
+}
