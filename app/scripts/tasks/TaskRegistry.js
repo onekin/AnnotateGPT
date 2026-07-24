@@ -1,12 +1,14 @@
 import schema from './peer-review/schema.json'
+import prompts from './peer-review/prompts.json'
 
 // One entry per registered task. To add a new task, create its schema.json
-// (and, once implemented, prompts.json) under app/scripts/tasks/<taskId>/,
-// import it here, and add it to TASKS. See
-// app/scripts/tasks/deception-analysis/README.md for the recipe.
+// and prompts.json under app/scripts/tasks/<taskId>/, import them here, and
+// add an entry to TASKS. See app/scripts/tasks/deception-analysis/README.md
+// for the recipe.
 const TASKS = {
   'peer-review': {
-    schema
+    schema,
+    prompts
   }
 }
 
