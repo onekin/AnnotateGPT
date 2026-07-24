@@ -227,7 +227,30 @@ These are the main components:
   - `llm/LLMManager.js` — content-script-side LLM caller
   - `contentScript/` — PDF annotation logic
   - `options/Options.js` — options page wizard logic
+  - `tasks/` — declarative, per-task schema + prompt configuration (see below)
   - `utils/` — shared utilities
+
+## Adapting AnnotateGPT to a new task
+
+AnnotateGPT's interaction machinery (PDF overlay, highlighting, service worker, storage, the LangChain-based LLM layer, endpoint configuration) is domain-independent. What makes AnnotateGPT a *peer-review* tool specifically is just two things, both externalized as declarative JSON under `app/scripts/tasks/<taskId>/`:
+
+1. **A schema** (`schema.json`) — describes the assessable elements for the task (for peer review: criteria + sentiment levels; for a hypothetical deception-analysis task: premises + critical questions), the tag namespace used to store annotations, and the list of importable standard templates.
+2. **A set of prompts** (`prompts.json`) — named, parameterised LLM prompt templates (placeholders like `[C_NAME]`, `[C_DESCRIPTION]`, `[C_EXCERPT]`) used to ask the LLM to annotate, compile, or judge content for that schema's elements.
+
+Both files are loaded through [`app/scripts/tasks/TaskRegistry.js`](app/scripts/tasks/TaskRegistry.js), which exposes the single active task to the rest of the codebase via `Config.review` and `Config.prompts` — so nothing else in the core needs to know which task is active.
+
+### Recipe: adding a new task
+
+1. **Add a schema file** — create `app/scripts/tasks/<taskId>/schema.json` declaring `namespace`, `tags`, `defaultLevels`, `defaultElements`, and (optionally) `standardTemplates`.
+2. **Add a prompt template file** — create `app/scripts/tasks/<taskId>/prompts.json` with the named templates your task needs (`annotatePrompt`, `compilePrompt`, etc., or your own set), each declaring its `placeholders` and `template` string.
+3. **Register the task** — import both files in `TaskRegistry.js`, add an entry to its `TASKS` map, and point `ACTIVE_TASK_ID` at it.
+
+The existing **peer-review** files under `app/scripts/tasks/peer-review/` are the worked, reference example (extracted from the tool's original hardcoded configuration with no behavioural change). [`app/scripts/tasks/deception-analysis/README.md`](app/scripts/tasks/deception-analysis/README.md) sketches what a second task instance would look like.
+
+### Known limitations
+
+- The review-draft report generator (`app/scripts/exporter/reviewModel.js`) is **not** part of this config layer — it hardcodes the peer-review level/group names (`Strength`, `Minor weakness`, `Major weakness`, `Typos`, `Presentation`) as JavaScript logic, not data. A new task would need its own report generator.
+- The prompt-override settings page (`pages/promptConfiguration.html`) still has one hardcoded field per peer-review prompt name; it isn't yet generated dynamically from `prompts.json`.
 
 ## Building and Testing
 Make sure you have the Node.js version specified above, then:
