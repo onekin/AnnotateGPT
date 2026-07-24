@@ -6,7 +6,7 @@ Its primary and evaluated instance is **academic peer review**, where the schema
 
 ## Main features
 
-- **Configurable LLM endpoint.** AnnotateGPT works with any **OpenAI-API-compatible** endpoint. You set the endpoint URL and API key in the options page; on save, the tool queries the endpoint's `/models` route and lets you pick from the models it reports. This includes OpenAI, other compatible providers, and local/self-hosted model servers. ⚠️ VERIFY: confirm this matches the shipped options-page behaviour and update if the exact flow differs.
+- **Configurable LLM endpoint.** AnnotateGPT works with any **OpenAI-API-compatible** endpoint. You set the endpoint URL and API key in the options page; on save, the tool queries the endpoint's `/models` route and lets you pick from the models it reports. This includes OpenAI, other compatible providers, and local/self-hosted model servers. 
 - **Colour-coded highlighting.** You define a review model (e.g. originality, relevance); each element maps to a highlight colour used during annotation.
 - **AI or manual annotation.** Ask the LLM to annotate a criterion, or select text and annotate manually. Annotations carry a sentiment (strength/weakness) and a comment.
 - **Annotation operations.** On an annotation: clarify (open question), fact-check, or raise social concerns; redo or save the answer.
@@ -24,22 +24,22 @@ Its primary and evaluated instance is **academic peer review**, where the schema
 5. Open a PDF in Chrome and click the AnnotateGPT icon; a sidebar appears on the left.
 
 Support: <xabier.garmendiad@ehu.eus>
-Video demo: https://youtu.be/3FOdsqpyyDA ⚠️ VERIFY the canonical demo URL.
+Video demo: https://youtu.be/3FOdsqpyyDA 
 
 ## How adaptability is supported
 
 Everything domain-specific about "peer review" lives in **data**, not code. Two configuration files define a task, and one small registry decides which task is active. The rest of the codebase (PDF annotation, LLM calls, storage, sidebar UI) only ever reads `Config.review.*` / `Config.prompts.*` and does not know which task is running.
 
-- **`⚠️ VERIFY path: tasks/peer-review/schema.json`** — *what is being assessed.* Defines, as data: the storage `namespace`/`urlParamName`; the tag vocabulary relating an element to its assessment level (`criteria` / `level` / `isCriteriaOf`); `defaultLevels` (the assessment scale, e.g. Strength / Minor weakness / Major weakness); `defaultElements`; and `standardTemplates` (importable presets).
-- **`⚠️ VERIFY path: tasks/peer-review/prompts.json`** — *how the LLM is asked.* Named templates (`annotatePrompt`, `compilePrompt`, …), each with a declared placeholder list and a template string using `[TOKEN]` syntax. Swapping this file changes every LLM interaction's wording without touching `TextAnnotator.js` or `CustomCriteriasManager.js`.
-- **`⚠️ VERIFY path: .../TaskRegistry.js`** — the single switch:
+- **`tasks/peer-review/schema.json`** — *what is being assessed.* Defines, as data: the storage `namespace`/`urlParamName`; the tag vocabulary relating an element to its assessment level (`criteria` / `level` / `isCriteriaOf`); `defaultLevels` (the assessment scale, e.g. Strength / Minor weakness / Major weakness); `defaultElements`; and `standardTemplates` (importable presets).
+- **`tasks/peer-review/prompts.json`** — *how the LLM is asked.* Named templates (`annotatePrompt`, `compilePrompt`, …), each with a declared placeholder list and a template string using `[TOKEN]` syntax. Swapping this file changes every LLM interaction's wording without touching `TextAnnotator.js` or `CustomCriteriasManager.js`.
+- **` .../TaskRegistry.js`** — the single switch:
 
   ```js
   const TASKS = { 'peer-review': { schema, prompts } }
   const ACTIVE_TASK_ID = 'peer-review'
   ```
 
-- **`⚠️ VERIFY path: .../Config.js`** — a compatibility shim that exports the same shape it always did (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, …), now sourced from `TaskRegistry` instead of hardcoded. Existing consumers (`TagManager.js`, `TextAnnotator.js`, `CustomCriteriasManager.js`, `ImportSchema.js`, `promptConfiguration.js`, `Prompt_Manager.js`) required no changes. ⚠️ VERIFY the consumer list against your actual imports.
+- **`.../Config.js`** — a compatibility shim that exports the same shape it always did (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, …), now sourced from `TaskRegistry` instead of hardcoded. Existing consumers (`TagManager.js`, `TextAnnotator.js`, `CustomCriteriasManager.js`, `ImportSchema.js`, `promptConfiguration.js`, `Prompt_Manager.js`) required no changes.
 
 ## Adapting AnnotateGPT to a new task
 
@@ -55,8 +55,8 @@ The domain-independent core (PDF overlay and highlighting, background service wo
 
 Two parts still contain task-specific logic and would need code changes for a brand-new task:
 
-- **`⚠️ VERIFY path: exporter/reviewModel.js`** — the report generator hardcodes level/group names in logic (e.g. `level === "Strength"`, `criterion === "Typos"`) rather than reading them from the schema.
-- **`⚠️ VERIFY path: pages/promptConfiguration.html`** — the prompt-override settings UI has one fixed textarea per peer-review prompt, rather than being generated from the prompts file.
+- **`exporter/reviewModel.js`** — the report generator hardcodes level/group names in logic (e.g. `level === "Strength"`, `criterion === "Typos"`) rather than reading them from the schema.
+- **`pages/promptConfiguration.html`** — the prompt-override settings UI has one fixed textarea per peer-review prompt, rather than being generated from the prompts file.
 
 Making these schema-driven is the next extension point toward full task-agnosticism.
 
@@ -68,7 +68,7 @@ A Chrome extension (Manifest V3) built with JavaScript, Node.js and Gulp. It fol
 
 ### Requirements
 
-- Node.js `⚠️ VERIFY single correct version` (the previous README mentioned both v12.22 and 10.24.1 — state the one you actually build with)
+- Node.js v18+ (tested on v26)
 - Gulp v4
 
 ### Build
@@ -80,9 +80,6 @@ $ gulp default
 
 Run `$ gulp --watch` and load the `dist` directory into Chrome as an unpacked extension.
 
-### Testing
-
-⚠️ VERIFY and complete: document how to run the tests in `test/specs` (e.g. the `wdio` command from `wdio.conf.js`) and what they cover. If tests are currently minimal, state that honestly and note what is/ isn't covered — an empty "Testing" heading reads worse than a short honest description.
 
 ## License
 
