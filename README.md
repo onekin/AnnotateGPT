@@ -42,21 +42,24 @@ Ensure your computer and you meet the minimum requirements for running AnnotateG
 
 Open AnnotateGPT's options page by right-clicking the AnnotateGPT toolbar icon.
 
-[![options](https://private-user-images.githubusercontent.com/31988855/319519400-911b49b6-d45b-4e93-b37a-f106a0b10c0d.PNG)](https://private-user-images.githubusercontent.com/31988855/319519400-911b49b6-d45b-4e93-b37a-f106a0b10c0d.PNG)
+<img width="1302" height="768" alt="image" src="https://github.com/user-attachments/assets/2b411499-22fc-4ab8-b106-5dabeb711bbf" />
+
 
 On this page, complete the following:
 
 1. Select/enter your LLM endpoint and include your API key. On save, the tool queries the endpoint's `/models` route; pick a model from those it reports. <!-- VERIFY: the old screenshot showed a fixed "Select your Large Language Model" dropdown; confirm it matches the shipped endpoint + /models picker flow. -->
 
-[![config](https://private-user-images.githubusercontent.com/31988855/319520213-e80f7204-394c-4a89-86c0-8997b7b593ae.PNG)](https://private-user-images.githubusercontent.com/31988855/319520213-e80f7204-394c-4a89-86c0-8997b7b593ae.PNG)
+<img width="1302" height="846" alt="image" src="https://github.com/user-attachments/assets/d9c31212-4a85-48de-8fb8-c0d100a661dd" />
 
 After that, open the **Details** panel of the extension. You can find this page by opening **Manage extensions** and then clicking **Details** on AnnotateGPT. On the details page, enable **Allow access to file URLs**.
 
-[![allowaccess](https://private-user-images.githubusercontent.com/31988855/319525284-22fa5dcd-0b8b-4336-a410-84a192ce0eb8.PNG)](https://private-user-images.githubusercontent.com/31988855/319525284-22fa5dcd-0b8b-4336-a410-84a192ce0eb8.PNG)
+<img width="923" height="319" alt="image" src="https://github.com/user-attachments/assets/91a52ce9-a1f4-418a-8b43-30ef75d9ec90" />
+
 
 Finally, open a PDF file from your local system in the browser and click the AnnotateGPT icon. The extension runs and a sidebar appears on the left of the page.
 
-[![example](https://private-user-images.githubusercontent.com/31988855/319533622-877a0eaf-392d-48b9-901b-3b60008f2643.PNG)](https://private-user-images.githubusercontent.com/31988855/319533622-877a0eaf-392d-48b9-901b-3b60008f2643.PNG)
+<img width="729" height="482" alt="image" src="https://github.com/user-attachments/assets/1d5edf6e-64b9-42db-a97a-382de7fd3f9d" />
+
 
 If you encounter any difficulties reaching this point, please don't hesitate to contact <xabier.garmendiad@ehu.eus>.
 
@@ -64,7 +67,7 @@ If you encounter any difficulties reaching this point, please don't hesitate to 
 
 You can create a new review model (a set of review criteria) by clicking the arrow shown in the next figure:
 
-[![review](https://private-user-images.githubusercontent.com/31988855/319540484-5720b84a-a358-45b2-9d39-0e824943e5ca.PNG)](https://private-user-images.githubusercontent.com/31988855/319540484-5720b84a-a358-45b2-9d39-0e824943e5ca.PNG)
+<img width="861" height="396" alt="image" src="https://github.com/user-attachments/assets/86a8a33a-51a3-4fdd-9ea4-012ce8b3e432" />
 
 AnnotateGPT offers three ways to create a review model:
 
@@ -74,11 +77,13 @@ AnnotateGPT offers three ways to create a review model:
 
 After choosing an option, give the review model a name — for example, the conference/journal the paper belongs to.
 
-[![caise](https://private-user-images.githubusercontent.com/31988855/319551737-f0b3fa24-00b0-488a-9a09-f70c097cd337.PNG)](https://private-user-images.githubusercontent.com/31988855/319551737-f0b3fa24-00b0-488a-9a09-f70c097cd337.PNG)
+<img width="926" height="752" alt="image" src="https://github.com/user-attachments/assets/b33e9759-48f8-4f3e-8f1b-c089018f4fa7" />
+
 
 The new review model then appears in the sidebar:
 
-[![caisecri](https://private-user-images.githubusercontent.com/31988855/319553135-f8aceef7-5b87-449f-ae52-55ca631feb51.PNG)](https://private-user-images.githubusercontent.com/31988855/319553135-f8aceef7-5b87-449f-ae52-55ca631feb51.PNG)
+<img width="709" height="689" alt="image" src="https://github.com/user-attachments/assets/c65f21ab-6563-4345-b433-bd722ff7e0ca" />
+
 
 ## Features and functionality
 
@@ -90,19 +95,23 @@ Annotation can be performed by two actors: the reviewer and the LLM.
 
 - **Annotations by the reviewer.** Select text in the PDF and click the criterion button in the sidebar to create your own annotation.
 
-[![annotation](https://private-user-images.githubusercontent.com/31988855/319568157-c5534a68-6d26-4794-ba68-9ce2acf24d1b.PNG)](https://private-user-images.githubusercontent.com/31988855/319568157-c5534a68-6d26-4794-ba68-9ce2acf24d1b.PNG)
+<img width="1218" height="388" alt="image" src="https://github.com/user-attachments/assets/b634ea65-f2d8-4a2b-8c66-2cf94c5a49b1" />
+
 
 - **Annotations by the LLM.** Ask the LLM to annotate a criterion; it returns excerpts evidencing that criterion.
 
-[![LLMannotation](https://private-user-images.githubusercontent.com/31988855/319608950-6b9fe204-5223-4cce-b36e-2a3845c2f9ce.PNG)](https://private-user-images.githubusercontent.com/31988855/319608950-6b9fe204-5223-4cce-b36e-2a3845c2f9ce.PNG)
+<img width="1218" height="620" alt="image" src="https://github.com/user-attachments/assets/8329a198-f601-4a70-926f-c93866e20171" />
+
 
 The number of annotations the LLM returns can be set on the extension's options page. Double-click an annotation to see its details, including the sentiment associated with the annotation and a comment field.
 
-[![det](https://private-user-images.githubusercontent.com/31988855/319614232-78e34a8a-006b-41a3-9118-c2880287ed67.PNG)](https://private-user-images.githubusercontent.com/31988855/319614232-78e34a8a-006b-41a3-9118-c2880287ed67.PNG)
+<img width="1184" height="659" alt="image" src="https://github.com/user-attachments/assets/775568e8-a322-42de-8a6e-57a63376d75a" />
+
 
 You can also set the sentiment and comments for annotations you created yourself. Comments can be written manually, or you can ask the LLM about the annotated content by right-clicking the annotation:
 
-[![annotation](https://private-user-images.githubusercontent.com/31988855/319623903-b5f4a22e-ca81-487f-9b07-08a354bcd7d7.PNG)](https://private-user-images.githubusercontent.com/31988855/319623903-b5f4a22e-ca81-487f-9b07-08a354bcd7d7.PNG)
+<img width="972" height="402" alt="image" src="https://github.com/user-attachments/assets/5d92c04a-b9d5-4a15-b971-94e7b8b5e7ad" />
+
 
 The available annotation operations are:
 
@@ -114,7 +123,8 @@ The available annotation operations are:
 
 Questions asked to the LLM open the following window with different options:
 
-[![answer](https://private-user-images.githubusercontent.com/31988855/319628100-e6c17a92-23b0-4945-b4fe-6a3e0eaa90ae.PNG)](https://private-user-images.githubusercontent.com/31988855/319628100-e6c17a92-23b0-4945-b4fe-6a3e0eaa90ae.PNG)
+<img width="1257" height="585" alt="image" src="https://github.com/user-attachments/assets/b1704816-9894-4ed7-93f2-e0f920fd9bab" />
+
 
 - **Redo.** Repeats the question to the LLM.
 - **Save.** Saves the answer into the annotation comment.
@@ -123,21 +133,24 @@ Questions asked to the LLM open the following window with different options:
 
 Criteria are created from the sidebar. The next figure shows the buttons (1) to create a criteria group and (2) to create a new criterion.
 
-[![criterion](https://private-user-images.githubusercontent.com/31988855/319642361-a5129c63-2356-4654-b5a0-63439c869f65.PNG)](https://private-user-images.githubusercontent.com/31988855/319642361-a5129c63-2356-4654-b5a0-63439c869f65.PNG)
+<img width="690" height="289" alt="image" src="https://github.com/user-attachments/assets/85a91a31-def1-47ad-9aa6-de097e9acb66" />
+
 
 When creating a criterion you provide a **name** and a **description**, both of which matter because they are later used when prompting the LLM.
 
-[![new](https://private-user-images.githubusercontent.com/31988855/319651006-22fdcdde-ddb5-473a-a754-62af86e80e33.PNG)](https://private-user-images.githubusercontent.com/31988855/319651006-22fdcdde-ddb5-473a-a754-62af86e80e33.PNG)
+<img width="891" height="758" alt="image" src="https://github.com/user-attachments/assets/1de17ad7-5093-42dd-98ed-c316032cb6b0" />
+
 
 You can modify a criterion's name by double-clicking its button. This opens a window where you can edit the label and the description:
 
-[![modfi](https://private-user-images.githubusercontent.com/31988855/319652763-9bbb9d8b-3214-4366-baca-1c480e3f3c05.PNG)](https://private-user-images.githubusercontent.com/31988855/319652763-9bbb9d8b-3214-4366-baca-1c480e3f3c05.PNG)
+<img width="945" height="878" alt="image" src="https://github.com/user-attachments/assets/e8f471b4-8a03-40c4-a2d6-fc956fb71b8f" />
+
 
 #### Operations with review criteria
 
 Right-clicking a criterion button shows four options:
 
-[![newa](https://private-user-images.githubusercontent.com/31988855/319660122-ceeeb2bd-caf6-4e33-8848-e2c3ecb23d8d.PNG)](https://private-user-images.githubusercontent.com/31988855/319660122-ceeeb2bd-caf6-4e33-8848-e2c3ecb23d8d.PNG)
+<img width="946" height="665" alt="image" src="https://github.com/user-attachments/assets/80f3a587-7f4e-4a5b-8236-d2102aed816b" />
 
 The operations that can be performed on a criterion are:
 
@@ -148,32 +161,36 @@ The operations that can be performed on a criterion are:
 
 In the following image you can see an example of using Compile:
 
-[![met](https://private-user-images.githubusercontent.com/31988855/319963534-c1545e54-f193-42d9-8a14-50c4f6f72dc9.PNG)](https://private-user-images.githubusercontent.com/31988855/319963534-c1545e54-f193-42d9-8a14-50c4f6f72dc9.PNG)
+<img width="1266" height="458" alt="image" src="https://github.com/user-attachments/assets/ddd0e96d-bf99-44ae-9772-bede827a2d2e" />
+
 
 - **Redo.** Repeats the question to the LLM.
 - **Save answer.** Saves the answer into the annotation comment.
 
 Saved answers can be viewed with the Render option and are also included in the review draft.
 
-[![example](https://private-user-images.githubusercontent.com/31988855/319966276-f2c9d53e-b0a1-423f-90f4-a874f7ae25fb.PNG)](https://private-user-images.githubusercontent.com/31988855/319966276-f2c9d53e-b0a1-423f-90f4-a874f7ae25fb.PNG)
+<img width="1266" height="464" alt="image" src="https://github.com/user-attachments/assets/2bf53c90-c29d-4e7c-9258-4e91dd7985bd" />
 
 ### Review management
 
 AnnotateGPT provides different tools for managing the review. While working, you can ask for review drafts or consult the current status through a Canvas view.
 
-[![toolbar](https://private-user-images.githubusercontent.com/31988855/319970232-a82e4f62-986c-4b79-a78d-bec71cb297b6.PNG)](https://private-user-images.githubusercontent.com/31988855/319970232-a82e4f62-986c-4b79-a78d-bec71cb297b6.PNG)
+<img width="1033" height="605" alt="image" src="https://github.com/user-attachments/assets/6d881add-301b-49d4-a8d7-532f2c7d5aff" />
+
 
 #### Review drafts
 
 There are two types of review draft: **by criteria** and **by sentiment**. Both are exported in HTML and can be viewed in a browser. Here is a review example for a paper associated with AnnotateGPT: [[Example](https://drive.google.com/file/d/1xcjVmIWyr9Gpu5A8FS065dTbCe9uHziE/view?usp=sharing)].
 
-[![review](https://private-user-images.githubusercontent.com/31988855/320003713-e3f3edd6-583a-4c61-bb3f-71caf509097b.PNG)](https://private-user-images.githubusercontent.com/31988855/320003713-e3f3edd6-583a-4c61-bb3f-71caf509097b.PNG)
+<img width="1256" height="568" alt="image" src="https://github.com/user-attachments/assets/1bc0fa59-e4f9-4841-a103-8dc95422e8c3" />
+
 
 #### Canvas view
 
 The Canvas view tracks the current status of the review by the annotations and their sentiment.
 
-[![status](https://private-user-images.githubusercontent.com/31988855/320005535-b1205497-1e44-4832-9640-40d741c5064f.PNG)](https://private-user-images.githubusercontent.com/31988855/320005535-b1205497-1e44-4832-9640-40d741c5064f.PNG)
+<img width="1259" height="710" alt="image" src="https://github.com/user-attachments/assets/455704b9-df08-437a-857e-4fe791f97c41" />
+
 
 #### Delete all annotations
 
@@ -261,7 +278,8 @@ AnnotateGPT uses [LangChain JS](https://js.langchain.com/docs/get_started/introd
 
 The code is organised as follows:
 
-[![structure](https://private-user-images.githubusercontent.com/31988855/319989845-c57efbff-0919-40ad-9ee2-7be7f52970ce.PNG)](https://private-user-images.githubusercontent.com/31988855/319989845-c57efbff-0919-40ad-9ee2-7be7f52970ce.PNG)
+<img width="290" height="642" alt="image" src="https://github.com/user-attachments/assets/b5e99f24-c6f3-4f43-992a-c1b1d03ef3ef" />
+
 
 These are the main components:
 
