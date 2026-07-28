@@ -209,6 +209,8 @@ From here you can access the options page and the prompt configuration page, whe
 
 # DEVELOPERS MANUAL
 
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/onekin/AnnotateGPT)
+
 ## Architecture overview
 
 AnnotateGPT is a browser extension developed with web technologies: JavaScript, Node.js and Gulp. It is built on the latest manifest version ([Manifest V3](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)).
