@@ -53,7 +53,7 @@ On this page, complete the following:
 
 After that, open the **Details** panel of the extension. You can find this page by opening **Manage extensions** and then clicking **Details** on AnnotateGPT. On the details page, enable **Allow access to file URLs**.
 
-<img width="923" height="319" alt="image" src="https://github.com/user-attachments/assets/91a52ce9-a1f4-418a-8b43-30ef75d9ec90" />
+<img width="723" height="119" alt="image" src="https://github.com/user-attachments/assets/91a52ce9-a1f4-418a-8b43-30ef75d9ec90" />
 
 
 Finally, open a PDF file from your local system in the browser and click the AnnotateGPT icon. The extension runs and a sidebar appears on the left of the page.
