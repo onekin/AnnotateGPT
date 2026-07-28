@@ -29,14 +29,14 @@ class Options {
     const apiKeyHelpLink = document.querySelector('#apiKeyHelpLink')
 
     const providers = [
-      { id: 'preset_openai', name: 'OpenAI', icon: '🤖', desc: 'GPT-4, GPT-4o…', url: 'https://api.openai.com/v1', needsKey: true, keyUrl: 'https://platform.openai.com/api-keys' },
-      { id: 'preset_gemini', name: 'Google Gemini', icon: '✨', desc: 'Gemini 1.5…', url: 'https://generativelanguage.googleapis.com/v1beta/openai', needsKey: true, keyUrl: 'https://aistudio.google.com/apikey' },
-      { id: 'preset_groq', name: 'Groq', icon: '⚡', desc: 'Fast inference', url: 'https://api.groq.com/openai/v1', needsKey: true, keyUrl: 'https://console.groq.com/keys' },
-      { id: 'preset_openrouter', name: 'OpenRouter', icon: '🔀', desc: '200+ models', url: 'https://openrouter.ai/api/v1', needsKey: true, keyUrl: 'https://openrouter.ai/keys' },
-      { id: 'preset_deepseek', name: 'DeepSeek', icon: '🔬', desc: 'DeepSeek R1…', url: 'https://api.deepseek.com/v1', needsKey: true, keyUrl: 'https://platform.deepseek.com/api_keys' },
-      { id: 'preset_mistral', name: 'Mistral AI', icon: '💨', desc: 'Mistral, Codestral…', url: 'https://api.mistral.ai/v1', needsKey: true, keyUrl: 'https://console.mistral.ai/api-keys' },
-      { id: 'preset_together', name: 'Together AI', icon: '🌐', desc: 'Open models', url: 'https://api.together.xyz/v1', needsKey: true, keyUrl: 'https://api.together.ai/settings/api-keys' },
-      { id: 'preset_custom', name: 'Local / Custom', icon: '🖥️', desc: 'Ollama, LM Studio…', url: '', needsKey: false, keyUrl: '' }
+      { id: 'preset_openai', name: 'OpenAI', desc: 'GPT-4, GPT-4o…', url: 'https://api.openai.com/v1', needsKey: true, keyUrl: 'https://platform.openai.com/api-keys' },
+      { id: 'preset_gemini', name: 'Google Gemini', desc: 'Gemini 1.5…', url: 'https://generativelanguage.googleapis.com/v1beta/openai', needsKey: true, keyUrl: 'https://aistudio.google.com/apikey' },
+      { id: 'preset_groq', name: 'Groq', desc: 'Fast inference', url: 'https://api.groq.com/openai/v1', needsKey: true, keyUrl: 'https://console.groq.com/keys' },
+      { id: 'preset_openrouter', name: 'OpenRouter', desc: '200+ models', url: 'https://openrouter.ai/api/v1', needsKey: true, keyUrl: 'https://openrouter.ai/keys' },
+      { id: 'preset_deepseek', name: 'DeepSeek', desc: 'DeepSeek R1…', url: 'https://api.deepseek.com/v1', needsKey: true, keyUrl: 'https://platform.deepseek.com/api_keys' },
+      { id: 'preset_mistral', name: 'Mistral AI', desc: 'Mistral, Codestral…', url: 'https://api.mistral.ai/v1', needsKey: true, keyUrl: 'https://console.mistral.ai/api-keys' },
+      { id: 'preset_together', name: 'Together AI', desc: 'Open models', url: 'https://api.together.xyz/v1', needsKey: true, keyUrl: 'https://api.together.ai/settings/api-keys' },
+      { id: 'preset_custom', name: 'Local / Custom', desc: 'Ollama, LM Studio…', url: '', needsKey: false, keyUrl: '' }
     ]
 
     let selectedProvider = null
@@ -53,7 +53,6 @@ class Options {
         card.className = 'provider-card' + (saved ? ' selected' : '')
         card.dataset.id = p.id
         card.innerHTML = `
-          <span class="provider-icon">${p.icon}</span>
           <div class="provider-name">${p.name}</div>
           <div class="provider-desc">${saved ? '✓ Configured' : p.desc}</div>
         `
