@@ -42,23 +42,23 @@ Ensure your computer and you meet the minimum requirements for running AnnotateG
 
 Open AnnotateGPT's options page by right-clicking the AnnotateGPT toolbar icon.
 
-<img width="1302" height="768" alt="image" src="https://github.com/user-attachments/assets/2b411499-22fc-4ab8-b106-5dabeb711bbf" />
+<img width="700" height="400" alt="image" src="https://github.com/user-attachments/assets/2b411499-22fc-4ab8-b106-5dabeb711bbf" />
 
 
 On this page, complete the following:
 
 1. Select/enter your LLM endpoint and include your API key. On save, the tool queries the endpoint's `/models` route; pick a model from those it reports. <!-- VERIFY: the old screenshot showed a fixed "Select your Large Language Model" dropdown; confirm it matches the shipped endpoint + /models picker flow. -->
 
-<img width="1302" height="846" alt="image" src="https://github.com/user-attachments/assets/d9c31212-4a85-48de-8fb8-c0d100a661dd" />
+<img width="640" height="400" alt="image" src="https://github.com/user-attachments/assets/d9c31212-4a85-48de-8fb8-c0d100a661dd" />
 
 After that, open the **Details** panel of the extension. You can find this page by opening **Manage extensions** and then clicking **Details** on AnnotateGPT. On the details page, enable **Allow access to file URLs**.
 
-<img width="723" height="119" alt="image" src="https://github.com/user-attachments/assets/91a52ce9-a1f4-418a-8b43-30ef75d9ec90" />
+<img width="763" height="259" alt="image" src="https://github.com/user-attachments/assets/91a52ce9-a1f4-418a-8b43-30ef75d9ec90" />
 
 
 Finally, open a PDF file from your local system in the browser and click the AnnotateGPT icon. The extension runs and a sidebar appears on the left of the page.
 
-<img width="729" height="482" alt="image" src="https://github.com/user-attachments/assets/1d5edf6e-64b9-42db-a97a-382de7fd3f9d" />
+<img width="500" height="350" alt="image" src="https://github.com/user-attachments/assets/1d5edf6e-64b9-42db-a97a-382de7fd3f9d" />
 
 
 If you encounter any difficulties reaching this point, please don't hesitate to contact <xabier.garmendiad@ehu.eus>.
@@ -67,7 +67,7 @@ If you encounter any difficulties reaching this point, please don't hesitate to 
 
 You can create a new review model (a set of review criteria) by clicking the arrow shown in the next figure:
 
-<img width="861" height="396" alt="image" src="https://github.com/user-attachments/assets/86a8a33a-51a3-4fdd-9ea4-012ce8b3e432" />
+<img width="661" height="280" alt="image" src="https://github.com/user-attachments/assets/86a8a33a-51a3-4fdd-9ea4-012ce8b3e432" />
 
 AnnotateGPT offers three ways to create a review model:
 
@@ -77,12 +77,12 @@ AnnotateGPT offers three ways to create a review model:
 
 After choosing an option, give the review model a name — for example, the conference/journal the paper belongs to.
 
-<img width="926" height="752" alt="image" src="https://github.com/user-attachments/assets/b33e9759-48f8-4f3e-8f1b-c089018f4fa7" />
+<img width="500" height="400" alt="image" src="https://github.com/user-attachments/assets/b33e9759-48f8-4f3e-8f1b-c089018f4fa7" />
 
 
 The new review model then appears in the sidebar:
 
-<img width="709" height="689" alt="image" src="https://github.com/user-attachments/assets/c65f21ab-6563-4345-b433-bd722ff7e0ca" />
+<img width="450" height="400" alt="image" src="https://github.com/user-attachments/assets/c65f21ab-6563-4345-b433-bd722ff7e0ca" />
 
 
 ## Features and functionality
@@ -100,17 +100,17 @@ Annotation can be performed by two actors: the reviewer and the LLM.
 
 - **Annotations by the LLM.** Ask the LLM to annotate a criterion; it returns excerpts evidencing that criterion.
 
-<img width="1218" height="620" alt="image" src="https://github.com/user-attachments/assets/8329a198-f601-4a70-926f-c93866e20171" />
+<img width="800" height="420" alt="image" src="https://github.com/user-attachments/assets/8329a198-f601-4a70-926f-c93866e20171" />
 
 
 The number of annotations the LLM returns can be set on the extension's options page. Double-click an annotation to see its details, including the sentiment associated with the annotation and a comment field.
 
-<img width="1184" height="659" alt="image" src="https://github.com/user-attachments/assets/775568e8-a322-42de-8a6e-57a63376d75a" />
+<img width="550" height="300" alt="image" src="https://github.com/user-attachments/assets/775568e8-a322-42de-8a6e-57a63376d75a" />
 
 
 You can also set the sentiment and comments for annotations you created yourself. Comments can be written manually, or you can ask the LLM about the annotated content by right-clicking the annotation:
 
-<img width="972" height="402" alt="image" src="https://github.com/user-attachments/assets/5d92c04a-b9d5-4a15-b971-94e7b8b5e7ad" />
+<img width="400" height="180" alt="image" src="https://github.com/user-attachments/assets/5d92c04a-b9d5-4a15-b971-94e7b8b5e7ad" />
 
 
 The available annotation operations are:
@@ -123,7 +123,7 @@ The available annotation operations are:
 
 Questions asked to the LLM open the following window with different options:
 
-<img width="1257" height="585" alt="image" src="https://github.com/user-attachments/assets/b1704816-9894-4ed7-93f2-e0f920fd9bab" />
+<img width="400" height="180" alt="image" src="https://github.com/user-attachments/assets/b1704816-9894-4ed7-93f2-e0f920fd9bab" />
 
 
 - **Redo.** Repeats the question to the LLM.
@@ -133,24 +133,24 @@ Questions asked to the LLM open the following window with different options:
 
 Criteria are created from the sidebar. The next figure shows the buttons (1) to create a criteria group and (2) to create a new criterion.
 
-<img width="690" height="289" alt="image" src="https://github.com/user-attachments/assets/85a91a31-def1-47ad-9aa6-de097e9acb66" />
+<img width="400" height="180" alt="image" src="https://github.com/user-attachments/assets/85a91a31-def1-47ad-9aa6-de097e9acb66" />
 
 
 When creating a criterion you provide a **name** and a **description**, both of which matter because they are later used when prompting the LLM.
 
-<img width="891" height="758" alt="image" src="https://github.com/user-attachments/assets/1de17ad7-5093-42dd-98ed-c316032cb6b0" />
+<img width="230" height="200" alt="image" src="https://github.com/user-attachments/assets/1de17ad7-5093-42dd-98ed-c316032cb6b0" />
 
 
 You can modify a criterion's name by double-clicking its button. This opens a window where you can edit the label and the description:
 
-<img width="945" height="878" alt="image" src="https://github.com/user-attachments/assets/e8f471b4-8a03-40c4-a2d6-fc956fb71b8f" />
+<img width="230" height="200" alt="image" src="https://github.com/user-attachments/assets/e8f471b4-8a03-40c4-a2d6-fc956fb71b8f" />
 
 
 #### Operations with review criteria
 
 Right-clicking a criterion button shows four options:
 
-<img width="946" height="665" alt="image" src="https://github.com/user-attachments/assets/80f3a587-7f4e-4a5b-8236-d2102aed816b" />
+<img width="546" height="365" alt="image" src="https://github.com/user-attachments/assets/80f3a587-7f4e-4a5b-8236-d2102aed816b" />
 
 The operations that can be performed on a criterion are:
 
@@ -169,20 +169,20 @@ In the following image you can see an example of using Compile:
 
 Saved answers can be viewed with the Render option and are also included in the review draft.
 
-<img width="1266" height="464" alt="image" src="https://github.com/user-attachments/assets/2bf53c90-c29d-4e7c-9258-4e91dd7985bd" />
+<img width="1000" height="350" alt="image" src="https://github.com/user-attachments/assets/2bf53c90-c29d-4e7c-9258-4e91dd7985bd" />
 
 ### Review management
 
 AnnotateGPT provides different tools for managing the review. While working, you can ask for review drafts or consult the current status through a Canvas view.
 
-<img width="1033" height="605" alt="image" src="https://github.com/user-attachments/assets/6d881add-301b-49d4-a8d7-532f2c7d5aff" />
+<img width="500" height="275" alt="image" src="https://github.com/user-attachments/assets/6d881add-301b-49d4-a8d7-532f2c7d5aff" />
 
 
 #### Review drafts
 
 There are two types of review draft: **by criteria** and **by sentiment**. Both are exported in HTML and can be viewed in a browser. Here is a review example for a paper associated with AnnotateGPT: [[Example](https://drive.google.com/file/d/1xcjVmIWyr9Gpu5A8FS065dTbCe9uHziE/view?usp=sharing)].
 
-<img width="1256" height="568" alt="image" src="https://github.com/user-attachments/assets/1bc0fa59-e4f9-4841-a103-8dc95422e8c3" />
+<img width="750" height="300" alt="image" src="https://github.com/user-attachments/assets/1bc0fa59-e4f9-4841-a103-8dc95422e8c3" />
 
 
 #### Canvas view
@@ -365,9 +365,6 @@ $ gulp release    // => X.0.0
 
 The build tool defines a variable named `process.env.NODE_ENV` in your scripts. It is set to `development` unless you pass the `--production` option.
 
-## Testing
-
-<!-- VERIFY and complete: document how to run the tests in test/specs (e.g. the wdio command from wdio.conf.js) and what they cover. If tests are minimal, say so honestly rather than leaving this empty. -->
 
 ## Contribution guidelines
 
@@ -383,4 +380,4 @@ Released under the MIT License. See [LICENSE](LICENSE).
 
 ## References
 
-- Diaz, O., Garmendia, X., Pereira, J. *Streamlining the review process: AI-generated annotations in research manuscripts.* arXiv:2412.00281 (2024). <!-- Add the SoftwareX citation once available. -->
+- Diaz, O., Garmendia, X., Pereira, J. *Streamlining the review process: AI-generated annotations in research manuscripts.* arXiv:2412.00281 (2024). 
