@@ -2,7 +2,7 @@
 
 AnnotateGPT is a Chrome extension for **schema-driven, LLM-supported assessment of PDF documents**. You define a structured schema of elements to assess, and a Large Language Model locates textual evidence in the document that is evaluated against each element, producing colour-coded, text-anchored annotations and an exportable report.
 
-Its primary and evaluated instance is **academic peer review**, where the schema is a set of review criteria. Because the domain-specific parts (the task's schema and prompts) are isolated from the core in configuration files, the same tool can be retargeted to other document-assessment tasks.<img width="721" height="412" alt="architecture (1)" src="https://github.com/user-attachments/assets/175a5348-c5f2-4291-b9a5-a093c838a252" />
+Its primary and evaluated instance is **academic peer review**, where the schema is a set of review criteria. Because the domain-specific parts (the task's schema and prompts) are isolated from the core in configuration files, the same tool can be retargeted to other document-assessment tasks.
 
 
 ## Main features
