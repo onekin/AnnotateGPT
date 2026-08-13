@@ -9,7 +9,7 @@ Its primary and evaluated instance is **academic peer review**, where the schema
 
 - **Configurable LLM endpoint.** AnnotateGPT works with any **OpenAI-API-compatible** endpoint. You set the endpoint and API key in the options page; on save, the tool queries the endpoint's `/models` route and lets you pick from the models it reports. This includes OpenAI, other compatible providers, and local/self-hosted model servers. <!-- VERIFY: confirm this matches the shipped options-page flow -->
 - **Colour-coded highlighting.** You define a review model (e.g. originality, relevance); each element maps to a highlight colour used during annotation.
-- **AI or manual annotation.** Ask the LLM to annotate a criterion, or select text and annotate manually. Annotations carry a sentiment (strength/weakness) and a comment.
+- **AI or manual annotation.** Ask the LLM to annotate a criterion, or select text and annotate manually. Annotations carry a sentiment (met/partially met/not met) and a comment.
 - **Annotation operations.** On an annotation: clarify (open question), fact-check, or raise social concerns; redo or save the answer.
 - **Criterion operations.** Compile a summary of a criterion, or request alternative viewpoints; render the accumulated assessment.
 - **Canvas view.** A global picture of the review across criteria and sentiments.
@@ -234,7 +234,7 @@ app/scripts/
   Config.js           # lee los JSON y los expone al resto del código
 ```
 
-- **`tasks/schema.json`** — Define como datos todo lo específico del dominio: el `namespace` y `urlParamName` de almacenamiento; la estructura de etiquetas (grupo / subgrupo / relación); la escala de valoración (p.ej. Strength / Minor weakness / Major weakness); los elementos evaluables por defecto; y las plantillas estándar importables.
+- **`tasks/schema.json`** — Define como datos todo lo específico del dominio: el `namespace` y `urlParamName` de almacenamiento; la estructura de etiquetas (grupo / subgrupo / relación); la escala de valoración (p.ej. Met / Partially met / Not met); los elementos evaluables por defecto; y las plantillas estándar importables.
 - **`tasks/prompts.json`** — Contiene los prompts enviados al LLM. Cada prompt tiene un nombre, una lista de `placeholders` y un `template` con tokens `[TOKEN]`. Modificar este fichero cambia toda la interacción con el LLM sin tocar código JavaScript.
 - **`tasks/templates/`** — Plantillas de criterios predefinidas (`basic`, `general`, `engineering`, `actionResearch`, `caise`) que el usuario puede cargar desde la UI como punto de partida.
 - **`Config.js`** — Lee `schema.json` y `prompts.json` y expone la forma que espera el resto del código (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, ...).
@@ -253,7 +253,7 @@ No se requieren cambios de código. El núcleo (overlay PDF, service worker, cap
 
 Two parts of the core still contain domain-specific logic and would need code changes for a completely new domain:
 
-- **`app/scripts/exporter/reviewModel.js`** — the report generator hardcodes level/group names (e.g. `level === "Strength"`, `criterion === "Typos"`) rather than reading them from `schema.json`.
+- **`app/scripts/exporter/reviewModel.js`** — the report generator hardcodes level/group names (e.g. `level === "Met"`, `criterion === "Typos"`) rather than reading them from `schema.json`.
 - **`app/scripts/pages/promptConfiguration.html`** — the prompt-override settings UI has one fixed textarea per prompt, rather than being generated dynamically from `prompts.json`.
 
 ## Development environment
