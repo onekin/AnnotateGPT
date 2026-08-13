@@ -219,39 +219,38 @@ It follows the standard browser-extension architecture: content-script modules m
 
 ## How adaptability is supported
 
-Everything domain-specific about "peer review" lives in **data**, not code. Two configuration files define the active task; the rest of the codebase (PDF annotation, LLM calls, storage, sidebar UI) only ever reads `Config.review.*` / `Config.prompts.*` and does not know which domain it is running in.
+Everything domain-specific lives in **data**, not code. To adapt the tool to a different domain, only the files under `app/scripts/tasks/` need to change; the rest of the codebase (PDF annotation, LLM calls, storage, sidebar UI) reads `Config.review.*` / `Config.prompts.*` and is domain-agnostic.
 
 ```
 app/scripts/
   tasks/
-    peer-review/
-      schema.json         # what is assessed
-      prompts.json        # how the LLM is asked
-      templates/          # importable review-model presets
-  Config.js               # reads schema.json and prompts.json directly
+    schema.json       # qué se evalúa
+    prompts.json      # cómo se pregunta al LLM
+    templates/        # plantillas de criterios precargables
+  Config.js           # lee los JSON y los expone al resto del código
 ```
 
-- **`app/scripts/tasks/peer-review/schema.json`** — *what is being assessed.* Defines, as data: the storage `namespace`/`urlParamName`; the tag vocabulary relating an element to its assessment level (`criteria` / `level` / `isCriteriaOf`); the assessment scale (e.g. Strength / Minor weakness / Major weakness); the default assessable elements; and the importable standard templates.
-- **`app/scripts/tasks/peer-review/prompts.json`** — *how the LLM is asked.* Named templates (`annotatePrompt`, `compilePrompt`, ...), each with a declared placeholder list and a template string using `[TOKEN]` syntax. Swapping this file changes every LLM interaction's wording without touching `TextAnnotator.js` or `CustomCriteriasManager.js`.
-- **`app/scripts/Config.js`** — reads `schema.json` and `prompts.json` directly and exposes them under the shape the rest of the code expects (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, ...).
+- **`tasks/schema.json`** — Define como datos todo lo específico del dominio: el `namespace` y `urlParamName` de almacenamiento; la estructura de etiquetas (grupo / subgrupo / relación); la escala de valoración (p.ej. Strength / Minor weakness / Major weakness); los elementos evaluables por defecto; y las plantillas estándar importables.
+- **`tasks/prompts.json`** — Contiene los prompts enviados al LLM. Cada prompt tiene un nombre, una lista de `placeholders` y un `template` con tokens `[TOKEN]`. Modificar este fichero cambia toda la interacción con el LLM sin tocar código JavaScript.
+- **`tasks/templates/`** — Plantillas de criterios predefinidas (`basic`, `general`, `engineering`, `actionResearch`, `caise`) que el usuario puede cargar desde la UI como punto de partida.
+- **`Config.js`** — Lee `schema.json` y `prompts.json` y expone la forma que espera el resto del código (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, ...).
 
-## Adapting AnnotateGPT to a new task
+## Adapting AnnotateGPT to a new domain
 
-To retarget the extension to a different document-assessment task:
+To retarget the tool to a different document-assessment domain:
 
-1. **Edit `schema.json`** at `app/scripts/tasks/peer-review/schema.json` — change the assessable elements, levels, namespace and tag vocabulary for the new domain.
-2. **Edit `prompts.json`** at `app/scripts/tasks/peer-review/prompts.json` — rewrite the prompt templates with the wording appropriate for the new domain (keep the same placeholder names the core expects).
+1. **Edit `tasks/schema.json`** — define los elementos evaluables, la escala de niveles, el namespace y el vocabulario de etiquetas del nuevo dominio.
+2. **Edit `tasks/prompts.json`** — reescribe los templates de prompts con la redacción adecuada (mantén los mismos nombres de placeholder que espera el núcleo).
+3. Opcionalmente, reemplaza o añade ficheros en **`tasks/templates/`** con plantillas de criterios del nuevo dominio.
 
-No code changes are required. The domain-independent core (PDF overlay and highlighting, background service worker, LangChain LLM layer, local storage, report export) is reused unchanged. A worked second instance built along these lines is **DeceptionAnalyser** (deception detection via an argument schema of premises and critical questions): https://github.com/onekin/DeceptionAnalyser
+No se requieren cambios de código. El núcleo (overlay PDF, service worker, capa LLM, almacenamiento, UI del sidebar) se reutiliza sin modificaciones. Un ejemplo de instancia construida sobre esta base es **DeceptionAnalyser** (detección de engaño mediante un esquema de premisas y preguntas críticas): https://github.com/onekin/DeceptionAnalyser
 
 ### Known limitations (not yet fully data-driven)
 
-The `tasks/deception-analysis/` folder is currently a stub (README only) illustrating where a second task would live; the schema and prompt files are not yet provided. In addition, two parts of the core still contain peer-review-specific logic and would need code changes for a brand-new task:
+Two parts of the core still contain domain-specific logic and would need code changes for a completely new domain:
 
-- **`app/scripts/exporter/reviewModel.js`** — the report generator hardcodes level/group names in logic (e.g. `level === "Strength"`, `criterion === "Typos"`) rather than reading them from the schema. <!-- VERIFY exact path/filename -->
-- **`app/scripts/pages/promptConfiguration.html`** — the prompt-override settings UI has one fixed textarea per peer-review prompt, rather than being generated from `prompts.json`. <!-- VERIFY exact path/filename -->
-
-Making these schema-driven is the next extension point toward full task-agnosticism.
+- **`app/scripts/exporter/reviewModel.js`** — the report generator hardcodes level/group names (e.g. `level === "Strength"`, `criterion === "Typos"`) rather than reading them from `schema.json`.
+- **`app/scripts/pages/promptConfiguration.html`** — the prompt-override settings UI has one fixed textarea per prompt, rather than being generated dynamically from `prompts.json`.
 
 ## Development environment
 

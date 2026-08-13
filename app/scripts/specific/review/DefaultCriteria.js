@@ -1,4 +1,4 @@
-const schema = require('../../tasks/peer-review/schema.json')
+const schema = require('../../tasks/schema.json')
 
 module.exports = {
   criteria: schema.defaultElements,

@@ -1,11 +1,11 @@
 import Alerts from '../../utils/Alerts'
 import FileUtils from '../../utils/FileUtils'
-import schema from '../../tasks/peer-review/schema.json'
-import general from '../../tasks/peer-review/templates/general.json'
-import engineering from '../../tasks/peer-review/templates/engineering.json'
-import caise from '../../tasks/peer-review/templates/caise.json'
-import basic from '../../tasks/peer-review/templates/basic.json'
-import actionResearch from '../../tasks/peer-review/templates/actionResearch.json'
+import schema from '../../tasks/schema.json'
+import general from '../../tasks/templates/general.json'
+import engineering from '../../tasks/templates/engineering.json'
+import caise from '../../tasks/templates/caise.json'
+import basic from '../../tasks/templates/basic.json'
+import actionResearch from '../../tasks/templates/actionResearch.json'
 
 // Maps the "id" declared in the active task's schema.json standardTemplates
 // entries to the statically bundled JSON content. Webpack requires static

@@ -1,5 +1,5 @@
-import schema from './tasks/peer-review/schema.json'
-import prompts from './tasks/peer-review/prompts.json'
+import schema from './tasks/schema.json'
+import prompts from './tasks/prompts.json'
 
 const promptsMap = Object.keys(prompts.templates).reduce((acc, key) => {
   acc[key] = prompts.templates[key].template
