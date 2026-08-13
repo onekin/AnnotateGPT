@@ -1,26 +1,20 @@
-import TaskRegistry from './tasks/TaskRegistry'
+import schema from './tasks/peer-review/schema.json'
+import prompts from './tasks/peer-review/prompts.json'
 
-const activeTask = TaskRegistry.getActiveTask()
-const activeTaskSchema = activeTask.schema
-
-// Flatten the named prompt templates (each { placeholders, template }) into
-// a plain key -> string map, so existing consumers of Config.prompts.<name>
-// (TextAnnotator.js, CustomCriteriasManager.js, promptConfiguration.js)
-// keep working unchanged.
-const promptsFromRegistry = Object.keys(activeTask.prompts.templates).reduce((acc, key) => {
-  acc[key] = activeTask.prompts.templates[key].template
+const promptsMap = Object.keys(prompts.templates).reduce((acc, key) => {
+  acc[key] = prompts.templates[key].template
   return acc
 }, {})
 
 const Config = {
   review: {
     groupName: 'AnnotatorGPT',
-    namespace: activeTaskSchema.namespace,
-    urlParamName: activeTaskSchema.urlParamName,
+    namespace: schema.namespace,
+    urlParamName: schema.urlParamName,
     defaultLLM: 'generic',
-    tags: activeTaskSchema.tags // Defined tags for the domain
+    tags: schema.tags
   },
-  prompts: promptsFromRegistry
+  prompts: promptsMap
 }
 
 export default Config

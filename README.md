@@ -219,42 +219,30 @@ It follows the standard browser-extension architecture: content-script modules m
 
 ## How adaptability is supported
 
-Everything domain-specific about "peer review" lives in **data**, not code. Each task is a folder under `app/scripts/tasks/` containing two configuration files, and a small registry selects which task is active. The rest of the codebase (PDF annotation, LLM calls, storage, sidebar UI) only ever reads `Config.review.*` / `Config.prompts.*` and does not know which task is running.
+Everything domain-specific about "peer review" lives in **data**, not code. Two configuration files define the active task; the rest of the codebase (PDF annotation, LLM calls, storage, sidebar UI) only ever reads `Config.review.*` / `Config.prompts.*` and does not know which domain it is running in.
 
 ```
 app/scripts/
   tasks/
-    peer-review/          # default, reference task
+    peer-review/
       schema.json         # what is assessed
       prompts.json        # how the LLM is asked
       templates/          # importable review-model presets
-    deception-analysis/   # second task (see Known limitations)
-      README.md
-  TaskRegistry.js         # selects the active task
-  Config.js               # compatibility shim exposing the active task
+  Config.js               # reads schema.json and prompts.json directly
 ```
 
-- **`app/scripts/tasks/peer-review/schema.json`** — *what is being assessed.* Defines, as data: the storage `namespace`/`urlParamName`; the tag vocabulary relating an element to its assessment level (`criteria` / `level` / `isCriteriaOf`); the assessment scale (e.g. Strength / Minor weakness / Major weakness); the default assessable elements; and the importable standard templates. <!-- VERIFY exact key names against the shipped schema.json -->
+- **`app/scripts/tasks/peer-review/schema.json`** — *what is being assessed.* Defines, as data: the storage `namespace`/`urlParamName`; the tag vocabulary relating an element to its assessment level (`criteria` / `level` / `isCriteriaOf`); the assessment scale (e.g. Strength / Minor weakness / Major weakness); the default assessable elements; and the importable standard templates.
 - **`app/scripts/tasks/peer-review/prompts.json`** — *how the LLM is asked.* Named templates (`annotatePrompt`, `compilePrompt`, ...), each with a declared placeholder list and a template string using `[TOKEN]` syntax. Swapping this file changes every LLM interaction's wording without touching `TextAnnotator.js` or `CustomCriteriasManager.js`.
-- **`app/scripts/TaskRegistry.js`** — the single switch:
-
-  ```js
-  const TASKS = { 'peer-review': { schema, prompts } }
-  const ACTIVE_TASK_ID = 'peer-review'
-  ```
-
-- **`app/scripts/Config.js`** — a compatibility shim that exports the same shape it always did (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, ...), now sourced from `TaskRegistry` instead of being hardcoded. Existing consumers required no changes.
+- **`app/scripts/Config.js`** — reads `schema.json` and `prompts.json` directly and exposes them under the shape the rest of the code expects (`Config.review.namespace`, `Config.review.tags`, `Config.prompts.annotatePrompt`, ...).
 
 ## Adapting AnnotateGPT to a new task
 
 To retarget the extension to a different document-assessment task:
 
-1. **Add a task folder** under `app/scripts/tasks/<your-task>/`.
-2. **Add `schema.json`** describing the assessable elements and levels for the new task.
-3. **Add `prompts.json`** with the task's prompt wording (keep the placeholder names the core expects).
-4. **Register the task**: add a key to `TASKS` in `TaskRegistry.js` and set `ACTIVE_TASK_ID` to it.
+1. **Edit `schema.json`** at `app/scripts/tasks/peer-review/schema.json` — change the assessable elements, levels, namespace and tag vocabulary for the new domain.
+2. **Edit `prompts.json`** at `app/scripts/tasks/peer-review/prompts.json` — rewrite the prompt templates with the wording appropriate for the new domain (keep the same placeholder names the core expects).
 
-The domain-independent core (PDF overlay and highlighting, background service worker, LangChain LLM layer, local storage, report export) is reused unchanged. A worked second instance built along these lines is **DeceptionAnalyser** (deception detection via an argument schema of premises and critical questions): https://github.com/onekin/DeceptionAnalyser
+No code changes are required. The domain-independent core (PDF overlay and highlighting, background service worker, LangChain LLM layer, local storage, report export) is reused unchanged. A worked second instance built along these lines is **DeceptionAnalyser** (deception detection via an argument schema of premises and critical questions): https://github.com/onekin/DeceptionAnalyser
 
 ### Known limitations (not yet fully data-driven)
 

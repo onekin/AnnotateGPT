@@ -1,6 +1,6 @@
 import Alerts from '../../utils/Alerts'
 import FileUtils from '../../utils/FileUtils'
-import TaskRegistry from '../../tasks/TaskRegistry'
+import schema from '../../tasks/peer-review/schema.json'
 import general from '../../tasks/peer-review/templates/general.json'
 import engineering from '../../tasks/peer-review/templates/engineering.json'
 import caise from '../../tasks/peer-review/templates/caise.json'
@@ -74,7 +74,7 @@ class ImportSchema {
     // Standard templates are declared in the active task's schema.json,
     // so retargeting the extension to a new task only requires editing
     // that file, not this one.
-    let standardTemplates = TaskRegistry.getActiveTask().schema.standardTemplates || []
+    let standardTemplates = schema.standardTemplates || []
     let showForm = () => {
       // Create form
       let html = ''
