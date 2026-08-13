@@ -36,11 +36,11 @@ async function boot () {
   })
 
   const targets = await browser.targets()
-  const extensionTarget = targets.find(({ _targetInfo }) => {
-    return _targetInfo.title === 'Review&Go'
+  const extensionTarget = targets.find((target) => {
+    return target.url().includes('chrome-extension://')
   })
 
-  const extensionUrl = extensionTarget._targetInfo.url || ''
+  const extensionUrl = extensionTarget.url() || ''
   const [,, extensionID] = extensionUrl.split('/')
 
   extensionPage = await browser.newPage()
