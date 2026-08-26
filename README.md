@@ -260,7 +260,7 @@ Two parts of the core still contain domain-specific logic and would need code ch
 
 To build from source you need Node.js and Gulp:
 
-- Node.js <!-- VERIFY single correct version; the old README mentioned both v12.22 and 10.24.1 -->
+- Node.js 18 or newer (required by `langchain@0.0.184`; older versions such as v12.22 or v10.24.1 are not supported)
 - Gulp v4
 
 ## Library documentation

@@ -1,3 +1,4 @@
+import path from 'path'
 import gulp from 'gulp'
 import gulpif from 'gulp-if'
 import { log, colors } from 'gulp-util'
@@ -21,6 +22,22 @@ gulp.task('scripts', () => {
       devtool: args.sourcemaps ? 'inline-source-map' : false,
       watch: args.watch,
       mode: 'development', // TODO Set to ENV. Currently uglify is not encoding contentScript.js in UTF-8
+      resolve: {
+        alias: {
+          // jspdf's ESM build loads canvg/dompurify via dynamic import(), which
+          // makes webpack emit chunk-loading code with `publicPath: 'auto'`.
+          // That throws "Automatic publicPath is not supported in this browser"
+          // inside content scripts (file:// pages have no detectable script URL).
+          // The UMD build uses static require() instead, so no chunks are emitted.
+          jspdf$: path.resolve(__dirname, '../node_modules/jspdf/dist/jspdf.umd.min.js'),
+          // jspdf's optional HTML/SVG rendering deps. This extension only adds
+          // PNG screenshots to PDFs, so these are never used at runtime.
+          // Dropping them also removes their bundled legacy-IE polyfills,
+          // which the Chrome Web Store flags as obfuscated code.
+          canvg: false,
+          dompurify: false
+        }
+      },
       plugins: [
         new webpack.ProvidePlugin({
           $: 'jquery',

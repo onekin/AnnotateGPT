@@ -35,7 +35,7 @@ class LLMManager {
           text: 'Please wait for the response',
           allowEscapeKey: false,
           allowOutsideClick: false,
-          onOpen: async () => {
+          didOpen: async () => {
             Swal.showLoading()
             const b = document.getElementById('swal2-title')
             if (b) b.innerText = 'Asking ' + endpointName

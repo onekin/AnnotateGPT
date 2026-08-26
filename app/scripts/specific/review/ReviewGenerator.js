@@ -298,7 +298,7 @@ class ReviewGenerator {
         if (_.isNull(Swal)) {
           Alerts.errorAlert({text: 'Unable to load swal'})
         } else {
-          Swal({
+          Swal.fire({
             html: swalContent,
             confirmButtonText: "View in context"
           }).then((result) => {

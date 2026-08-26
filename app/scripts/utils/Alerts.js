@@ -45,7 +45,7 @@ class Alerts {
       swal.fire({
         title: title,
         html: text,
-        type: alertType,
+        icon: alertType,
         showCancelButton: true,
         cancelButtonText: cancelButtonText,
         confirmButtonText: confirmButtonText
@@ -65,7 +65,7 @@ class Alerts {
       }
     } else {
       swal.fire({
-        type: Alerts.alertType.info,
+        icon: Alerts.alertType.info,
         title: title,
         confirmButtonText: confirmButtonText,
         html: text
@@ -85,11 +85,11 @@ class Alerts {
       }
     } else {
       swal.fire({
-        type: Alerts.alertType.info,
+        icon: Alerts.alertType.info,
         title: title,
         confirmButtonText: confirmButtonText,
         html: text,
-        onBeforeOpen: () => {
+        willOpen: () => {
           let element = document.querySelector('.swal2-popup')
           element.style.width = '900px'
         }
@@ -109,10 +109,10 @@ class Alerts {
       }
     } else {
       swal.fire({
-        type: Alerts.alertType.error,
+        icon: Alerts.alertType.error,
         title: title,
         html: text,
-        onClose: onClose
+        didClose: onClose
       }).then(() => {
         if (_.isFunction(callback)) {
           callback(null)
@@ -167,7 +167,7 @@ class Alerts {
         title: title,
         html: text,
         showConfirmButton: confirmButton,
-        onBeforeOpen: () => {
+        willOpen: () => {
           swal.showLoading()
           if (_.isFunction(timerIntervalHandler)) {
             timerInterval = setInterval(() => {
@@ -179,7 +179,7 @@ class Alerts {
             }, 100)
           }
         },
-        onAfterClose: () => {
+        didClose: () => {
           clearInterval(timerInterval)
         }
       })
@@ -199,7 +199,7 @@ class Alerts {
         inputPlaceholder: inputPlaceholder,
         inputValue: inputValue,
         html: html,
-        type: type,
+        icon: type,
         preConfirm: preConfirm,
         showCancelButton: showCancelButton
       }).then((result) => {
@@ -227,7 +227,7 @@ class Alerts {
         html: '<div style="text-align: justify;text-justify: inter-word" width=550px>' + answer + '</div></br>' + buttons,
         showCancelButton: false,
         showConfirmButton: false,
-        onBeforeOpen: () => {
+        willOpen: () => {
           let element = document.querySelector('.swal2-popup')
           element.style.width = '600px'
           // Add event listeners to the buttons after they are rendered
@@ -286,7 +286,7 @@ class Alerts {
         html: '<div style="text-align: justify;text-justify: inter-word" width=450px>' + answer + '</div></br>' + buttons,
         showCancelButton: false,
         showConfirmButton: false,
-        onBeforeOpen: () => {
+        willOpen: () => {
           let element = document.querySelector('.swal2-popup')
           element.style.width = '500px'
           // Add event listeners to the buttons after they are rendered
@@ -418,7 +418,7 @@ class Alerts {
       }
     } else {
       swal.fire({
-        type: Alerts.alertType.warning,
+        icon: Alerts.alertType.warning,
         title: title,
         html: text
       })

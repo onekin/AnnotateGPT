@@ -1,7 +1,7 @@
 const html2canvas = require('html2canvas')
 window.html2canvas = require('html2canvas')
 const FileSaver = require('file-saver')
-const JsPDF = require('jspdf')
+const { jsPDF: JsPDF } = require('jspdf')
 const Alerts = require('../../utils/Alerts')
 const _ = require('lodash')
 
