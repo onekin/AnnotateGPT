@@ -4,7 +4,7 @@ import livereload from 'gulp-livereload'
 import args from './lib/args'
 
 gulp.task('content', () => {
-  return gulp.src('app/content/**/*.*')
+  return gulp.src(['app/content/**/*.*', '!app/content/**/*.map'])
     .pipe(gulp.dest(`dist/${args.vendor}/content`))
     .pipe(gulpif(args.watch, livereload()))
 })

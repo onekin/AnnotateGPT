@@ -7,9 +7,28 @@ import webpack from 'webpack'
 import gulpWebpack from 'webpack-stream'
 import plumber from 'gulp-plumber'
 import livereload from 'gulp-livereload'
+import through2 from 'through2'
 import args from './lib/args'
 
 const ENV = args.production ? 'production' : 'development'
+
+// jsPDF's "pdfobjectnewwindow" output mode loads pdfobject.js from
+// cdnjs.cloudflare.com at runtime, which is remotely hosted code and is
+// forbidden in Manifest V3. This extension never uses that mode (PDFs are
+// saved via pdf.save() in Screenshots.js), so we neutralize the CDN URL in
+// every emitted bundle to keep the packaged code free of remote references.
+const stripJsPdfRemoteCode = () => through2.obj(function (file, enc, cb) {
+  if (file.isBuffer()) {
+    file.contents = Buffer.from(
+      file.contents.toString(enc).replace(
+        /"https:\/\/cdnjs\.cloudflare\.com\/ajax\/libs\/pdfobject\/[^"]*"/g,
+        '""'
+      ),
+      enc
+    )
+  }
+  cb(null, file)
+})
 
 gulp.task('scripts', () => {
   return gulp.src(['app/scripts/*.js'])
@@ -67,6 +86,7 @@ gulp.task('scripts', () => {
         children: false
       }))
     }))
+    .pipe(stripJsPdfRemoteCode())
     .pipe(gulp.dest(`dist/${args.vendor}/scripts`))
     .pipe(gulpif(args.watch, livereload()))
 })

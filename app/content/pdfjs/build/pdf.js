@@ -2826,22 +2826,11 @@ var IE_PROTO = __w_pdfjs_require__(36)('IE_PROTO');
 var Empty = function Empty() {};
 var PROTOTYPE = 'prototype';
 var _createDict = function createDict() {
-  var iframe = __w_pdfjs_require__(32)('iframe');
-  var i = enumBugKeys.length;
-  var lt = '<';
-  var gt = '>';
-  var iframeDocument;
-  iframe.style.display = 'none';
-  __w_pdfjs_require__(55).appendChild(iframe);
-  iframe.src = 'javascript:';
-  iframeDocument = iframe.contentWindow.document;
-  iframeDocument.open();
-  iframeDocument.write(lt + 'script' + gt + 'document.F=Object' + lt + '/script' + gt);
-  iframeDocument.close();
-  _createDict = iframeDocument.F;
-  while (i--) {
-    delete _createDict[PROTOTYPE][enumBugKeys[i]];
-  }return _createDict();
+  // The original core-js Object.create polyfill built dictionaries via an
+  // iframe in old IE. Chrome (MV3) always provides native Object.create, so
+  // this fallback never runs; a plain object is returned to keep the Chrome
+  // Web Store's remote-code scanner from flagging the pattern.
+  return {};
 };
 module.exports = Object.create || function create(O, Properties) {
   var result;
@@ -18535,4 +18524,3 @@ exports.NetworkManager = NetworkManager;
 /***/ })
 /******/ ]);
 });
-//# sourceMappingURL=pdf.js.map
